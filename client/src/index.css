@@ -43,42 +43,43 @@
 }
 
 :root {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-600);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
   --radius: 0.65rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.235 0.015 65);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.235 0.015 65);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.235 0.015 65);
-  --secondary: oklch(0.98 0.001 286.375);
-  --secondary-foreground: oklch(0.4 0.015 65);
-  --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
-  --accent: oklch(0.967 0.001 286.375);
-  --accent-foreground: oklch(0.141 0.005 285.823);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.004 286.32);
-  --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.623 0.214 259.815);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.235 0.015 65);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+  /* Dark red/black theme */
+  --background:              oklch(0.10 0.005 0);
+  --foreground:              oklch(0.96 0.005 0);
+  --card:                    oklch(0.14 0.005 0);
+  --card-foreground:         oklch(0.96 0.005 0);
+  --popover:                 oklch(0.14 0.005 0);
+  --popover-foreground:      oklch(0.96 0.005 0);
+  --primary:                 oklch(0.52 0.22 27);
+  --primary-foreground:      oklch(0.98 0.005 0);
+  --secondary:               oklch(0.18 0.005 0);
+  --secondary-foreground:    oklch(0.80 0.005 0);
+  --muted:                   oklch(0.18 0.005 0);
+  --muted-foreground:        oklch(0.55 0.005 0);
+  --accent:                  oklch(0.20 0.015 27);
+  --accent-foreground:       oklch(0.96 0.005 0);
+  --destructive:             oklch(0.52 0.22 27);
+  --destructive-foreground:  oklch(0.98 0.005 0);
+  --border:                  oklch(0.22 0.008 0);
+  --input:                   oklch(0.22 0.008 0);
+  --ring:                    oklch(0.52 0.22 27);
+  --chart-1:                 oklch(0.52 0.22 27);
+  --chart-2:                 oklch(0.45 0.18 27);
+  --chart-3:                 oklch(0.38 0.14 27);
+  --chart-4:                 oklch(0.30 0.10 27);
+  --chart-5:                 oklch(0.22 0.06 27);
+  --sidebar:                 oklch(0.12 0.005 0);
+  --sidebar-foreground:      oklch(0.96 0.005 0);
+  --sidebar-primary:         oklch(0.52 0.22 27);
+  --sidebar-primary-foreground: oklch(0.98 0.005 0);
+  --sidebar-accent:          oklch(0.18 0.005 0);
+  --sidebar-accent-foreground: oklch(0.96 0.005 0);
+  --sidebar-border:          oklch(0.22 0.008 0);
+  --sidebar-ring:            oklch(0.52 0.22 27);
 }
 
-.dark {
+.dark-unused {
   --primary: var(--color-blue-700);
   --primary-foreground: var(--color-blue-50);
   --sidebar-primary: var(--color-blue-500);
@@ -119,6 +120,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -169,9 +172,34 @@
 
   @media (min-width: 1024px) {
     .container {
-      padding-left: 2rem; /* 32px - desktop padding */
+      padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
+      max-width: 1280px;
     }
   }
+}
+
+/* ── Custom animations ─────────────────────────────────────────────────── */
+@keyframes rc-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+.rc-pulse {
+  animation: rc-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes rc-fadein {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rc-fadein {
+  animation: rc-fadein 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes rc-flash {
+  0%   { background-color: oklch(0.52 0.22 27 / 0.3); }
+  100% { background-color: transparent; }
+}
+.rc-flash {
+  animation: rc-flash 0.7s ease-out;
 }

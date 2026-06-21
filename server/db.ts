@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, games, visits, tokens, InsertVisit, InsertToken } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,33 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ── Games ────────────────────────────────────────────────────────────────────
+
+export async function listGames() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(games).where(eq(games.active, 1));
+}
+
+// ── Visits ───────────────────────────────────────────────────────────────────
+
+export async function insertVisit(data: InsertVisit) {
+  const db = await getDb();
+  if (!db) return;
+  await db.insert(visits).values(data);
+}
+
+// ── Tokens ───────────────────────────────────────────────────────────────────
+
+export async function insertToken(data: InsertToken) {
+  const db = await getDb();
+  if (!db) return;
+  await db.insert(tokens).values(data);
+}
+
+export async function getTokenByValue(token: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(tokens).where(eq(tokens.token, token)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}

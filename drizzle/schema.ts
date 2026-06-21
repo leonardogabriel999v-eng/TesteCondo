@@ -1,17 +1,7 @@
 import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
- */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
@@ -25,4 +15,46 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+// Games table
+export const games = mysqlTable("games", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 128 }).notNull(),
+  description: text("description"),
+  tag: varchar("tag", { length: 64 }),
+  banner: text("banner"),
+  active: int("active").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Game = typeof games.$inferSelect;
+
+// Visits / access log table
+export const visits = mysqlTable("visits", {
+  id: int("id").autoincrement().primaryKey(),
+  ip: varchar("ip", { length: 64 }),
+  country: varchar("country", { length: 128 }),
+  city: varchar("city", { length: 128 }),
+  isp: varchar("isp", { length: 256 }),
+  gameId: int("gameId"),
+  gameName: varchar("gameName", { length: 128 }),
+  token: varchar("token", { length: 64 }),
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Visit = typeof visits.$inferSelect;
+export type InsertVisit = typeof visits.$inferInsert;
+
+// Tokens table
+export const tokens = mysqlTable("tokens", {
+  id: int("id").autoincrement().primaryKey(),
+  token: varchar("token", { length: 64 }).notNull().unique(),
+  gameId: int("gameId"),
+  gameName: varchar("gameName", { length: 128 }),
+  ip: varchar("ip", { length: 64 }),
+  used: int("used").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Token = typeof tokens.$inferSelect;
+export type InsertToken = typeof tokens.$inferInsert;
